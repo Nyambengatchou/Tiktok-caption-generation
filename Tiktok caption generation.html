@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TikTok Caption Generator – Viral TikTok Captions Instantly</title>
+<meta name="description" content="Generate viral TikTok captions instantly. Hook your audience, boost engagement, and get more views. Free, no sign-up."/>
+<meta name="keywords" content="tiktok caption generator, viral tiktok captions, tiktok post ideas, tiktok hooks, caption for tiktok"/>
+<meta property="og:title" content="TikTok Caption Generator"/>
+<meta property="og:description" content="Generate viral TikTok captions instantly. Free & fast."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TikTok Caption Generator","description":"Generate viral TikTok captions instantly.","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0"}}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+:root{
+  --bg:#0d0d0d;
+  --surface:#181818;
+  --surface2:#222;
+  --border:rgba(255,255,255,.08);
+  --pink:#ff2d5a;
+  --cyan:#00f2ea;
+  --text:#f5f5f5;
+  --muted:#666;
+  --font-head:'Space Mono',monospace;
+  --font-body:'Plus Jakarta Sans',sans-serif;
+  --radius:14px;
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+
+/* TikTok scanlines */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,.008) 2px,rgba(255,255,255,.008) 4px);pointer-events:none;z-index:0}
+
+/* Glow */
+.glow-pink{position:fixed;width:400px;height:400px;background:rgba(255,45,90,.06);border-radius:50%;filter:blur(100px);top:-100px;right:-100px;pointer-events:none;z-index:0}
+.glow-cyan{position:fixed;width:350px;height:350px;background:rgba(0,242,234,.05);border-radius:50%;filter:blur(100px);bottom:-80px;left:-80px;pointer-events:none;z-index:0}
+
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;padding:2.5rem 1.25rem 4rem}
+
+/* Logo */
+.top-bar{width:100%;max-width:660px;display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.logo{font-family:var(--font-head);font-size:1rem;color:var(--text);display:flex;align-items:center;gap:.5rem}
+.logo span{color:var(--pink)}
+.badge{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;border:1.5px solid var(--pink);color:var(--pink);padding:.25rem .7rem;border-radius:4px}
+
+/* Hero */
+.hero{text-align:center;margin-bottom:2.5rem;max-width:580px}
+.hero h1{font-family:var(--font-head);font-size:clamp(1.9rem,7vw,3.8rem);line-height:1;letter-spacing:-.02em;margin-bottom:1rem;text-transform:uppercase}
+.hero h1 .tt{color:var(--pink)}
+.hero h1 .tk{color:var(--cyan)}
+.hero p{color:var(--muted);font-size:.95rem;line-height:1.6}
+.ticker{display:inline-block;background:var(--pink);color:#fff;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:.2rem .65rem;border-radius:3px;margin-bottom:.75rem}
+
+/* Card */
+.card{width:100%;max-width:660px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 1.75rem;box-shadow:0 0 0 1px rgba(255,45,90,.05),0 20px 60px rgba(0,0,0,.5)}
+
+/* Input */
+.input-group{margin-bottom:1.1rem}
+.input-group label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.45rem;font-family:var(--font-head)}
+textarea,input,select{width:100%;font-family:var(--font-body);font-size:.92rem;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;outline:none;transition:border-color .2s;resize:vertical}
+textarea:focus,input:focus,select:focus{border-color:var(--pink)}
+textarea{min-height:80px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;cursor:pointer}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem}
+
+/* Vibe pills */
+.pill-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
+.pill-row input[type=radio]{display:none}
+.pill{display:inline-block;padding:.35rem .8rem;border-radius:4px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .15s;user-select:none;font-family:var(--font-head)}
+.pill-row input:checked+.pill{background:var(--pink);border-color:var(--pink);color:#fff}
+.pill:hover{border-color:var(--pink);color:var(--pink)}
+
+/* Button */
+.btn-gen{width:100%;padding:1rem;border:none;border-radius:8px;background:var(--pink);color:#fff;font-family:var(--font-head);font-size:1.1rem;letter-spacing:.06em;cursor:pointer;text-transform:uppercase;transition:transform .15s,box-shadow .15s,filter .15s;box-shadow:0 0 30px rgba(255,45,90,.3)}
+.btn-gen:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(255,45,90,.45);filter:brightness(1.08)}
+.btn-gen:active{transform:translateY(0)}
+.btn-gen.spin{animation:bp .3s ease}
+@keyframes bp{0%,100%{transform:scale(1)}50%{transform:scale(.97)}}
+
+/* Hook badge */
+.hook-badge{display:inline-block;background:var(--cyan);color:#000;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:.15rem .5rem;border-radius:3px;margin-bottom:.5rem;font-family:var(--font-head)}
+
+/* Results */
+.results{margin-top:1.4rem;display:flex;flex-direction:column;gap:.65rem}
+.res-item{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.95rem 1rem;animation:slu .28s ease both;transition:border-color .2s}
+.res-item:hover{border-color:rgba(255,45,90,.3)}
+@keyframes slu{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.res-item:nth-child(2){animation-delay:.06s}.res-item:nth-child(3){animation-delay:.12s}.res-item:nth-child(4){animation-delay:.18s}.res-item:nth-child(5){animation-delay:.24s}
+.res-text{font-size:.92rem;line-height:1.6;margin-bottom:.65rem;white-space:pre-wrap}
+.res-footer{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.meta{display:flex;gap:.5rem;align-items:center}
+.char-tag{font-size:.7rem;background:rgba(255,255,255,.06);border-radius:3px;padding:.15rem .5rem;color:var(--muted);font-family:var(--font-head)}
+.btn-copy{background:none;border:1px solid var(--border);border-radius:6px;padding:.28rem .7rem;font-size:.75rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.06em}
+.btn-copy:hover{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn-copy.copied{background:var(--cyan);border-color:var(--cyan);color:#000}
+
+.empty{text-align:center;padding:2rem;color:var(--muted);font-size:.88rem;font-family:var(--font-head)}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--pink);color:#fff;font-weight:700;font-size:.82rem;padding:.6rem 1.4rem;border-radius:4px;box-shadow:0 6px 24px rgba(255,45,90,.4);transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none;white-space:nowrap;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.08em}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* FAQ */
+.faq{position:relative;z-index:1;width:100%;max-width:660px;margin:3rem auto 0;padding:0 1.25rem 4rem}
+.faq h2{font-family:var(--font-head);font-size:1.4rem;text-align:center;margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:.05em}
+details{border:1px solid var(--border);border-radius:8px;margin-bottom:.5rem;background:var(--surface);overflow:hidden}
+summary{padding:.85rem 1rem;cursor:pointer;font-weight:600;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;align-items:center;transition:color .15s}
+summary:hover{color:var(--pink)}
+summary::after{content:'+';color:var(--muted);font-family:var(--font-head)}
+details[open] summary::after{content:'−';color:var(--pink)}
+details p{padding:0 1rem .85rem;font-size:.85rem;color:var(--muted);line-height:1.6}
+
+footer{position:relative;z-index:1;text-align:center;padding:1.5rem 1.25rem 2rem;color:var(--muted);font-size:.74rem;border-top:1px solid var(--border);font-family:var(--font-head)}
+
+@media(max-width:520px){.row{grid-template-columns:1fr}.card{padding:1.5rem 1.1rem}}
+</style>
+</head>
+<body>
+<div class="glow-pink"></div>
+<div class="glow-cyan"></div>
+
+<main>
+  <div class="top-bar">
+    <div class="logo">▶ <span>Tok</span>Captions</div>
+    <span class="badge">Viral Tool</span>
+  </div>
+
+  <div class="hero">
+    <div class="ticker">🔥 Trending</div>
+    <h1><span class="tt">Tik</span><span class="tk">Tok</span><br/>Caption<br/>Gen</h1>
+    <p>Stop the scroll. Generate viral TikTok captions with built-in hooks that drive views and follows.</p>
+  </div>
+
+  <div class="card">
+    <div class="input-group">
+      <label>What's your TikTok about?</label>
+      <textarea id="topic" placeholder="e.g. day in my life, get ready with me, cooking hack, gym transformation, POV video…"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="input-group" style="margin:0">
+        <label>Vibe</label>
+        <select id="vibe">
+          <option value="viral">🔥 Go Viral</option>
+          <option value="relatable">😭 Relatable</option>
+          <option value="pov">👁️ POV Style</option>
+          <option value="storytelling">📖 Storytelling</option>
+          <option value="challenge">🎯 Challenge</option>
+          <option value="educational">🧠 Educational</option>
+        </select>
+      </div>
+      <div class="input-group" style="margin:0">
+        <label>Format</label>
+        <select id="format">
+          <option value="hook">Hook + CTA</option>
+          <option value="story">Story arc</option>
+          <option value="list">List style</option>
+          <option value="question">Question lead</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      <label><input type="radio" name="aud" value="gen" checked/><span class="pill">Gen Z</span></label>
+      <label><input type="radio" name="aud" value="mill"/><span class="pill">Millennial</span></label>
+      <label><input type="radio" name="aud" value="biz"/><span class="pill">Business</span></label>
+      <label><input type="radio" name="aud" value="fitness"/><span class="pill">Fitness</span></label>
+      <label><input type="radio" name="aud" value="beauty"/><span class="pill">Beauty</span></label>
+    </div>
+
+    <button class="btn-gen" id="genBtn">▶ GENERATE CAPTIONS</button>
+
+    <div class="results" id="results">
+      <div class="empty">// enter your video idea and generate</div>
+    </div>
+  </div>
+</main>
+
+<section class="faq">
+  <h2>// FAQs</h2>
+  <details><summary>What makes a TikTok caption go viral?</summary><p>Viral captions stop the scroll immediately. They use pattern interrupts, relatable hooks, open loops (making viewers want to watch to the end), and a clear CTA like "watch till end" or a question to boost comments.</p></details>
+  <details><summary>How long should a TikTok caption be?</summary><p>TikTok captions can be up to 2,200 characters, but the first 1–2 lines show before "more". Use that prime space for your hook. Keep it punchy.</p></details>
+  <details><summary>Should I add hashtags in the caption?</summary><p>Yes — add 3–5 targeted hashtags at the end of your caption. Mix niche hashtags with trending ones for the best reach distribution.</p></details>
+  <details><summary>Do captions affect TikTok views?</summary><p>Absolutely. TikTok's algorithm uses caption text for content classification. Good captions also drive comments (a key engagement signal) and shares, directly boosting distribution.</p></details>
+</section>
+
+<div class="toast" id="toast"></div>
+<footer>// © 2025 TokCaptions · Free TikTok Caption Generator · No sign-up required</footer>
+
+<script>
+const caps={
+  viral:{
+    hook:["POV: you stumbled across the only caption you'll ever need 👀\n\nWatch till the end. You'll thank me later. ⬇️","Stop scrolling. I need 10 seconds of your time and your life will be slightly better after this.\n\n[save this]","Not me posting this hoping it blows up 💀\n\nlike if this helped ✅"],
+    story:["I wasn't going to post this. Then I thought — someone needs to see it.\n\nHere's what happened ⬇️","2 months ago I started. Today this is the result.\n\nThe process no one shows you 👇","Nobody told me this. So I'm telling you."],
+    list:["3 things I wish I knew earlier:\n1️⃣ This\n2️⃣ That\n3️⃣ THIS one changed everything\n\nsave for later","Things that actually work (stop overcomplicating it):\n✅ First\n✅ Second  \n✅ Third\n\nyou're welcome 🫶"],
+    question:["Wait… does this actually work? 👀\n\nTried it so you don't have to. Results below ⬇️","Why is nobody talking about this???\n\ncomment if you knew this already 👇"]
+  },
+  relatable:{
+    hook:["telling myself 'just one more video' since 2020 💀","me explaining this to absolutely nobody at 2am:","the way this is literally me though 😭"],
+    story:["so this happened and i'm still not over it\n\nstory time (keep watching) ⬇️","okay so i didn't mean for this to go like this but here we are 💀","normal day until it wasn't 😭 watch the full thing"],
+    list:["things I say vs things I do:\n👄 'I'll do it tomorrow'\n👁️ does it 6 months later","my brain at 3am:\n• that embarrassing thing from 2017\n• what if I had done that differently\n• what did that person mean by that"],
+    question:["can someone explain why we do this 😭","is it just me or does everyone do this?? 💀\n\ncomment 'same' if you relate"]
+  },
+  pov:{
+    hook:["POV: you finally found a routine that actually sticks 🫶","POV: it's day 1. You have no idea what's coming.","POV: everyone told you it wouldn't work. Then this happened."],
+    story:["POV: you decided to change one small thing\n\nThis is day 30. Here's what's different ⬇️","POV: you didn't believe in yourself. Then you had no choice but to. 🔥","POV: the moment everything clicked 🧠"],
+    list:["POV: your main character arc just started\n\n✦ Stop waiting\n✦ Start anyway\n✦ Figure it out as you go","POV: you're about to watch this 3 times 👀"],
+    question:["POV: you're the main character but you don't know it yet 💫\n\nwho needed to see this today?","POV: you needed this reminder. You're welcome. 🫶"]
+  },
+  storytelling:{
+    hook:["I almost didn't post this. Here's why I'm glad I did. ⬇️","This happened 6 months ago and I'm only just ready to talk about it.","The thing nobody tells you about [this topic]: a thread 🧵"],
+    story:["6 months ago: zero experience, no plan, no idea what I was doing.\n\nToday? Different story. Here's what actually happened. ⬇️","Chapter 1: I had no idea what I was doing.\n\n(happy ending, I promise) 🌿"],
+    list:["Everything I learned the hard way:\n\n1. The beginning is the hardest part.\n2. It doesn't get easier — you get better.\n3. Nobody's watching as much as you think.\n\nNow go. 🔥"],
+    question:["What would you do if you knew you couldn't fail?\n\nI asked myself that. Then I did this. ⬇️"]
+  },
+  challenge:{
+    hook:["I tried this for 30 days. Here's what actually happened 📊","Challenge accepted. Let's go. 🎯\n\nDay 1 → Day 30: the full breakdown ⬇️","Nobody thought I'd finish this. Day 30 proof: ✅"],
+    story:["Day 1: terrified.\nDay 30: this. 🔥\n\nThe full story below — save this if you're starting something new.","Started this as a joke. It became the best thing I've ever done. Here's the breakdown ⬇️"],
+    list:["30-day results:\n✅ Week 1: rough\n✅ Week 2: getting it\n✅ Week 3: momentum\n✅ Week 4: THIS\n\nwould you try it? 👇"],
+    question:["What happens when you do this every single day for 30 days?\n\nI found out so you don't have to 🎯 watch till end"]
+  },
+  educational:{
+    hook:["You're doing this wrong. Here's the right way 🧠 (save this)","This took me 3 years to figure out. Watch this in 30 seconds. ⬇️","The thing most people don't know about this:"],
+    story:["Nobody taught me this. I had to figure it out myself.\n\nSo here's your shortcut. 🎯","3 years of learning this. 60 seconds of watching. You're welcome. 🧠"],
+    list:["Quick breakdown:\n📍 What most people do\n📍 Why it doesn't work\n📍 What actually works\n\nSave this for when you need it ✅","3 facts that will change how you think about this:\n\n1️⃣ ...\n2️⃣ ...\n3️⃣ This one will surprise you\n\n(watch for all 3)"],
+    question:["Did you know this? 👀\n\nComment 'YES' or 'NO' below ⬇️ (I'm genuinely curious)","What's the biggest mistake people make with this?\n\n90% of people don't know the answer. Watch ⬇️"]
+  }
+};
+
+function generate(){
+  const vibe=document.getElementById('vibe').value;
+  const fmt=document.getElementById('format').value;
+  const btn=document.getElementById('genBtn');
+  btn.classList.add('spin');setTimeout(()=>btn.classList.remove('spin'),300);
+  const pool=(caps[vibe]||caps.viral)[fmt]||caps[vibe].hook;
+  const picked=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(3,pool.length));
+  document.getElementById('results').innerHTML=picked.map((c,i)=>`
+    <div class="res-item" style="animation-delay:${i*.07}s">
+      <div class="hook-badge">hook ✦</div>
+      <p class="res-text">${c.replace(/</g,'&lt;')}</p>
+      <div class="res-footer">
+        <div class="meta">
+          <span class="char-tag">${c.length}c</span>
+        </div>
+        <button class="btn-copy" data-text="${c.replace(/"/g,'&quot;')}">COPY</button>
+      </div>
+    </div>`).join('');
+}
+
+document.getElementById('genBtn').addEventListener('click',generate);
+document.getElementById('results').addEventListener('click',e=>{
+  const b=e.target.closest('.btn-copy');
+  if(!b)return;
+  navigator.clipboard.writeText(b.dataset.text.replace(/&quot;/g,'"')).then(()=>{
+    b.textContent='COPIED';b.classList.add('copied');
+    setTimeout(()=>{b.textContent='COPY';b.classList.remove('copied')},1500);
+    const t=document.getElementById('toast');t.textContent='// COPIED';t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);
+  });
+});
+generate();
+</script>
+</body>
+</html>
